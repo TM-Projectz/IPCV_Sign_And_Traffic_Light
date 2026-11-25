@@ -1,5 +1,5 @@
 import pandas as pd 
-import pathlib as Path
+from pathlib import Path
 
 BASE = Path(__file__).resolve().parent.parent
 output = BASE / "CSV_Files"
@@ -27,8 +27,8 @@ lights.columns = ["filename", "class", "xmin", "ymin", "xmax", "ymax"]
 
 # This is removing the dayTest part of the file name along with changing the
 # jpg to png name, also makes stop and go seperate from the sign stop and go
-lights['filename'] = lights['Filename'].str.replace(".jgp", ".png", regex=True)
-lights['filename'] = lights['Filename'].str.replace("dayTest/", "", regex=True)
+lights['filename'] = lights['filename'].str.replace(".jpg", ".png", regex=True)
+lights['filename'] = lights['filename'].str.replace("dayTest/", "", regex=True)
 lights["class"] = "light_" + lights["class"] 
 
 #doing the same for the sign vs the light

@@ -25,6 +25,23 @@ classes = sorted(df["label"].unique())
 class_id = {c: i for i, c in enumerate(classes)}
 groups = {f: g for f, g in df.groupby("filename")}
 
+# --- DIAGNOSTIC ---
+disk = {}
+for (group, folder), split in sources.items():
+    d = ROOT / group / folder
+    if d.exists():
+        disk.setdefault(group, []).extend(p.name for p in d.rglob("*") if p.suffix.lower() in EXTS)
+
+csv_names = set(df["filename"])
+for group, names_on_disk in disk.items():
+    hits = sum(n in csv_names for n in names_on_disk)
+    print(f"{group}: {hits}/{len(names_on_disk)} images found in CSV")
+    print("  disk samples:", names_on_disk[:3])
+
+print("CSV samples:", list(csv_names)[:3], "...", sorted(csv_names)[-3:])
+print("CSV rows per prefix:", df["label"].str.split("_").str[0].value_counts().to_dict())
+# --- END DIAGNOSTIC ---
+
 for s in ("train", "val", "test"):
     (OUT / "images" / s).mkdir(parents=True, exist_ok=True)
     (OUT / "labels" / s).mkdir(parents=True, exist_ok=True)

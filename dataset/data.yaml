@@ -1,0 +1,19 @@
+path: /mnt/c/Users/Thoma/Fall2026/IPCV/project/IPCV_Sign_And_Traffic_Light/dataset
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: light_go
+  1: light_stop
+  2: light_stopLeft
+  3: light_warning
+  4: light_warningLeft
+  5: sign_keepRight
+  6: sign_merge
+  7: sign_pedestrianCrossing
+  8: sign_signalAhead
+  9: sign_speedLimit25
+  10: sign_speedLimit35
+  11: sign_stop
+  12: sign_yield
+  13: sign_yieldAhead
