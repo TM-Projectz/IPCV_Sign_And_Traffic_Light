@@ -1,0 +1,38 @@
+
+=== YOLO alone (test) ===
+Class                       Inst       P       R   mAP50  mAP50-95
+light_go                     158   0.733   0.886   0.868     0.440
+light_stop                   100   0.916   0.970   0.975     0.724
+light_stopLeft                 2   1.000   1.000   0.995     0.746
+light_warning                 10   0.843   1.000   0.950     0.559
+light_warningLeft              1   1.000   1.000   0.995     0.497
+sign_keepRight                16   0.871   1.000   0.984     0.854
+sign_merge                    15   0.675   0.970   0.868     0.737
+sign_pedestrianCrossing       15   0.868   0.867   0.918     0.604
+sign_signalAhead              15   0.696   0.867   0.761     0.595
+sign_speedLimit25             12   0.927   1.000   0.995     0.806
+sign_speedLimit35             16   0.709   0.916   0.833     0.666
+sign_stop                     32   0.781   0.938   0.870     0.653
+sign_yield                     7   0.475   0.905   0.570     0.385
+sign_yieldAhead                7   1.000   1.000   0.995     0.903
+all                          406   0.821   0.951   0.898     0.655
+boxes kept: 543
+
+=== YOLO + ResNet filter, drop if p(bg) >= 0.5 (test) ===
+Class                       Inst       P       R   mAP50  mAP50-95
+light_go                     158   0.723   0.918   0.869     0.441
+light_stop                   100   0.908   0.970   0.975     0.724
+light_stopLeft                 2   1.000   1.000   0.995     0.746
+light_warning                 10   0.837   1.000   0.950     0.559
+light_warningLeft              1   1.000   1.000   0.995     0.497
+sign_keepRight                16   0.941   1.000   0.984     0.854
+sign_merge                    15   0.682   0.999   0.868     0.737
+sign_pedestrianCrossing       15   0.813   0.867   0.918     0.604
+sign_signalAhead              15   0.690   0.867   0.761     0.595
+sign_speedLimit25             12   1.000   1.000   0.995     0.806
+sign_speedLimit35             16   0.708   0.938   0.833     0.666
+sign_stop                     32   0.775   0.938   0.870     0.653
+sign_yield                     7   0.489   1.000   0.570     0.385
+sign_yieldAhead                7   1.000   1.000   0.995     0.903
+all                          406   0.826   0.964   0.898     0.655
+boxes kept: 528
