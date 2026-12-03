@@ -90,7 +90,7 @@ def process_box(name, conf, crop_pil):
     """Return dict with the final class and whether to keep the box."""
     if name.startswith("light_"):
         return HSV(name, conf, crop_pil)
-    return route_sign(name, conf, crop_pil) #YOUR STARTING POINT
+    return harrisNNDR(crop_pil, name)
 
 
 def to_luma(img255):
@@ -164,18 +164,16 @@ def harrisNNDR(crop_img, yolo_name):
     D = describe(crop_img)
 
     if len(D) == 0:
-        return "reject", yolo_name
+        return {"class": yolo_name, "keep": False, "action": "reject"}
 
     scores = {cls:max((count_nndr(D, r) for r in refs), default=0) for cls, refs in REFS.items()}
     best = max(scores, key=scores.get)
 
     if scores[best] < MIN_MATCHES:
-        return "reject", yolo_name
+        return {"class": yolo_name, "keep": False, "action": "reject"}
     if best == yolo_name or scores.get(yolo_name, 0) >= 0.8 * scores[best]:
-        return "keep", yolo_name
-    return "relabel", best
-
-
+        return {"class": yolo_name, "keep": True, "action": "keep"}
+    return {"class": yolo_name, "keep": False, "action": "relabel"}
 
 def HSV(crop, min_pixels=3):
     if crop is None or crop.size == 0:
