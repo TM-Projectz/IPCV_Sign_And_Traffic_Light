@@ -1,0 +1,56 @@
+
+=== YOLO alone (test) ===
+Class                       Inst       P       R   mAP50  mAP50-95
+light_go                     158   0.733   0.886   0.872     0.431
+light_stop                   100   0.916   0.970   0.975     0.721
+light_stopLeft                 2   1.000   1.000   0.995     0.746
+light_warning                 10   0.843   1.000   0.950     0.573
+light_warningLeft              1   1.000   1.000   0.995     0.497
+sign_keepRight                16   0.871   1.000   0.984     0.872
+sign_merge                    15   0.675   0.970   0.868     0.750
+sign_pedestrianCrossing       15   0.868   0.867   0.918     0.585
+sign_signalAhead              15   0.696   0.867   0.761     0.588
+sign_speedLimit25             12   0.927   1.000   0.995     0.797
+sign_speedLimit35             16   0.709   0.916   0.833     0.668
+sign_stop                     32   0.781   0.938   0.870     0.676
+sign_yield                     7   0.475   0.905   0.570     0.379
+sign_yieldAhead                7   1.000   1.000   0.995     0.885
+all                          406   0.821   0.951   0.899     0.655
+boxes kept: 543
+
+=== YOLO + HSV (lights) + Harris/NNDR (signs) (test) ===
+Class                       Inst       P       R   mAP50  mAP50-95
+light_go                     158   0.710   0.899   0.855     0.425
+light_stop                   100   0.878   0.970   0.953     0.703
+light_stopLeft                 2   1.000   1.000   0.995     0.746
+light_warning                 10   0.909   1.000   0.950     0.573
+light_warningLeft              1   0.000   0.000   0.000     0.000
+sign_keepRight                16   0.714   0.875   0.727     0.623
+sign_merge                    15   0.566   0.523   0.325     0.285
+sign_pedestrianCrossing       15   0.455   0.445   0.347     0.241
+sign_signalAhead              15   0.279   0.800   0.245     0.175
+sign_speedLimit25             12   0.909   0.833   0.835     0.680
+sign_speedLimit35             16   0.466   0.375   0.235     0.178
+sign_stop                     32   0.514   0.125   0.100     0.083
+sign_yield                     7   0.250   0.857   0.223     0.149
+sign_yieldAhead                7   0.455   0.714   0.577     0.519
+all                          406   0.579   0.673   0.526     0.384
+boxes kept: 528
+
+What the second stage did, by YOLO class:
+action                   hsv  keep  reject  relabel
+yolo                                               
+light_go                 238     0       0        0
+light_stop               112     0       0        0
+light_stopLeft             2     0       0        0
+light_warning             12     0       0        0
+light_warningLeft          1     0       0        0
+sign_keepRight             0    17       0        2
+sign_merge                 0    10       4        8
+sign_pedestrianCrossing    0     8       2        7
+sign_signalAhead           0    17       1        1
+sign_speedLimit25          0    10       4        2
+sign_speedLimit35          0    13       1       10
+sign_stop                  0     8       0       31
+sign_yield                 0    12       2        1
+sign_yieldAhead            0     5       1        1
