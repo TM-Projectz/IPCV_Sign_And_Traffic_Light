@@ -16,3 +16,56 @@ All the given stop light data comes from LISA TrafficLight data set in which we 
 
 
 To Keep all data sizes the same, each set has been changed to a png + both have been trimmed to 900 total samples
+
+## Project summary
+
+The goal of this project is to detect and label 9 traffic sign and 5 traffic light states in dash cam frames. Each frame is analyzed by the YOLOv8 model, and each detection is then cropped and verified by a second method, eitherthe ResNet18 or the HSV/Harris+NNDR pipeline. 
+
+## Video
+
+TODO: link to video
+
+## Setup
+
+Requires Python 3.12 and an NVIDIA GPU with CUDA.
+
+```bash
+git clone https://github.com/TM-Projectz/IPCV_Sign_And_Traffic_Light.git
+cd IPCV_Sign_And_Traffic_Light
+python -m venv .venv
+.venv\Scripts\activate        # Mac/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+## How to run
+
+Run all commands from the repository root.
+
+**Inference (all three pipelines on 5 example images, saved to `models/compare_5/`):**
+```bash
+python Scripts/compare_5.py
+```
+
+**Evaluation: YOLOv8 only vs. YOLOv8 + HSV / Harris & NNDR:**
+```bash
+python Scripts/splitPipeline.py
+```
+
+**Evaluation: YOLOv8 + ResNet18:**
+```bash
+python Scripts/Yolov8toResnet18.py
+```
+
+## Main results (test set)
+
+| Pipeline | Precision | Recall | mAP50 | mAP50-95 |
+|---|---|---|---|---|
+| YOLOv8 only (baseline) | 0.821 | 0.951 | 0.899 | 0.655 |
+| YOLOv8 + ResNet18 | 0.826 | 0.964 | 0.898 | 0.655 |
+| YOLOv8 + HSV / Harris & NNDR | 0.579 | 0.673 | 0.526 | 0.384 |
+
+## Use of AI
+
+We used AI tools to check that our scripts worked as intended, to write the script comparing the
+outputs of our three pipelines, to adapt the Harris corner and NNDR methods from course notebooks
+13 and 14 to our project, and to help design our presentation.
