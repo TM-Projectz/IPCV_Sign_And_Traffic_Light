@@ -19,7 +19,7 @@ To Keep all data sizes the same, each set has been changed to a png + both have 
 
 ## Project summary
 
-The goal of this project is to detect and label 9 traffic sign and 5 traffic light states in dash cam frames. Each frame is analyzed by the YOLOv8 model, and each detection is then cropped and verified by a second method, eitherthe ResNet18 or the HSV/Harris+NNDR pipeline. 
+The goal of this project is to detect and label 9 traffic sign and 5 traffic light states in dash cam frames. Each frame is analyzed by the YOLOv8 model, and each detection is then cropped and verified by a second method, either the ResNet18 or the HSV/Harris+NNDR pipeline. 
 
 ## Video
 
