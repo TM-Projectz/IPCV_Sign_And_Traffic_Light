@@ -65,7 +65,4 @@ python Scripts/Yolov8toResnet18.py
 | YOLOv8 + HSV / Harris & NNDR | 0.579 | 0.673 | 0.526 | 0.384 |
 
 ## Use of AI
-
-We used AI tools to check that our scripts worked as intended, to write the script comparing the
-outputs of our three pipelines, to adapt the Harris corner and NNDR methods from course notebooks
-13 and 14 to our project, and to help design our presentation.
+Our use of AI mostly contributed to making sure that our scripts were working as expected and then writing the script for the comparison of our approaches. Apart from that, it was useful in applying the concepts learned in class to our project case. AI was also applied to the organization of our presentation.
