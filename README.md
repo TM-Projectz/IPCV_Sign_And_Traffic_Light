@@ -23,7 +23,7 @@ The goal of this project is to detect and label 9 traffic sign and 5 traffic lig
 
 ## Video
 
-TODO: link to video
+https://drive.google.com/file/d/17efspQyEiuwbQHILQp0JTBHggyt4f_MY/view?usp=sharing
 
 ## Setup
 
